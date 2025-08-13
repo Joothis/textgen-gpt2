@@ -1,0 +1,42 @@
+# Base model & tokenizer
+model_name: gpt2
+use_auth_token: false
+
+# Data
+processed_dir: data/processed
+block_size: 512
+
+# Optimization
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-5
+weight_decay: 0.01
+epochs: 3
+warmup_ratio: 0.03
+max_grad_norm: 1.0
+
+# Mixed precision / compile
+fp16: true
+torch_compile: false
+
+# LoRA (only read by train_lora.py)
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: ["c_attn", "c_proj"]
+  bias: "none"
+  load_in_8bit: true
+
+# Training control
+save_total_limit: 3
+save_strategy: steps
+save_steps: 500
+logging_steps: 50
+evaluation_strategy: steps
+eval_steps: 500
+report_to: ["wandb"]
+output_dir: outputs
+seed: 42
